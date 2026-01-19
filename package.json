@@ -1,0 +1,83 @@
+{
+  "name": "vs-line-counter",
+  "displayName": "VSLineCounter",
+  "description": "Instantly view line counts for files in the VS Code Explorer tree.",
+  "version": "1.0.0",
+  "publisher": "SamSeen",
+  "author": {
+    "name": "SamSeen",
+    "url": "https://samseen.dev"
+  },
+  "homepage": "https://samseen.dev",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Visualization",
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "VSLineCounter",
+      "properties": {
+        "vsLineCounter.enable": {
+          "type": "boolean",
+          "default": true,
+          "description": "Enable/Disable the line count badges globally."
+        },
+        "vsLineCounter.badgeColor": {
+          "type": "string",
+          "default": "charts.blue",
+          "description": "Change the color of the badge (uses Theme Colors)."
+        },
+        "vsLineCounter.ignorePatterns": {
+          "type": "array",
+          "default": [
+            "dist",
+            "node_modules",
+            ".git"
+          ],
+          "description": "Array of folder names to ignore for performance."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "webpack",
+    "watch": "webpack --watch",
+    "package": "webpack --mode production --devtool hidden-source-map",
+    "test-compile": "tsc -p .",
+    "test-watch": "tsc -p . -w",
+    "pretest": "npm run test-compile && npm run lint",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "keywords": [
+    "line count",
+    "loc",
+    "sloc",
+    "file size",
+    "metrics"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/SamSeenX/VSLineCounter.git"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.80.0",
+    "@types/node": "^18.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "ts-loader": "^9.0.0",
+    "typescript": "^5.0.0",
+    "webpack": "^5.0.0",
+    "webpack-cli": "^5.0.0"
+  },
+  "icon": "icon.png"
+}
