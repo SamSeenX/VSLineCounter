@@ -2,7 +2,8 @@
   "name": "vs-line-counter",
   "displayName": "VSLineCounter",
   "description": "Instantly view line counts for files in the VS Code Explorer tree.",
-  "version": "1.0.0",
+  "version": "1.0.3",
+  "license": "MIT",
   "publisher": "SamSeen",
   "author": {
     "name": "SamSeen",

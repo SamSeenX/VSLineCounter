@@ -73,10 +73,15 @@ class LineCountDecorationProvider implements vscode.FileDecorationProvider {
     }
   }
 
-  // Helper to make big numbers look nice in the tiny badge
+  // Helper to make big numbers look nice in the tiny badge (Max 2 chars allowed by VS Code)
   private formatCount(count: number): string {
-    if (count < 1000) return count.toString();
-    return (count / 1000).toFixed(1) + "k";
+    if (count < 1000) {
+      return count.toString();
+    }
+    if (count < 1000000) {
+      return Math.floor(count / 1000) + "k";
+    }
+    return Math.floor(count / 1000000) + "m";
   }
 }
 
